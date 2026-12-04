@@ -2,19 +2,18 @@
 
 Competition: `u-janzen-madsen-2-undervisited-radar-rank-the-next-3384a9d4`
 ("Undervisited Radar: Rank the Next Roblox Breakout", $500 pool, top 15 paid).
-Deadline: 2026-12-06 20:00 UTC. Status: **built, tested, committed — NOT
-bundled or submitted** (bundling + `makefun check` + submit are the top-level
-agent's steps, before the deadline).
+Deadline: 2026-12-06 20:00 UTC. Status: **recorded rebuild built, tested,
+committed — NOT submitted** (sealing the recording + submit with the
+recording id are the top-level agent's steps, before the deadline). The
+current entry is the recorded rebuild (`c7729b6`); the first build below
+was unrecorded and its submit was refused (see the last section).
 
 - Repo: https://github.com/yawiofjangia/roblox-undervisited-radar
-  (creation requested via the cloud browser; URL to be confirmed on push —
-  see git remote below)
-- Commit to submit: the repo HEAD at push time (currently
-  `ca8ec70`; the program code is unchanged since `cc6016f`, only this file
-  was added after it).
+- Commit to submit: the repo HEAD at push time (the program code is
+  `c7729b6`; only this file changes after it).
 - History: `5094e5e` makefun init beacon root (drand round 34519659,
   2026-12-04T05:32:21Z, after the 02:38 UTC opening) → `902b1cf` LICENSE: MIT
-  → `851d567` entry → `cc6016f` I/O-dirs fix.
+  → `851d567` entry → `cc6016f` I/O-dirs fix → `c7729b6` recorded rebuild.
 - Anchor line (quoted by the build session before any code was written):
   `makefun anchor 5094e5ef73f00573ec50ed33c27ec33488ee8969 round 34519659`
 - Claim file: `.makefun/owner.json` names wallet
@@ -147,3 +146,42 @@ repo_created_after_open (beacon root drand round 34519659, emitted
 66/100 expected hidden points (full fit on the 12 practice snapshots;
 leave-one-snapshot-out: also 66/100). Per-kind expectation: quiet ≈ 2.7/6
 per test, normal ≈ 2.7/6, viral ≈ 5.3/6, no-breakout 5/5.
+
+## Recorded rebuild (2026-12-04, verified and committed)
+
+The first build above was made without a recording, and this competition
+accepts entries only with a sealed recording id, so the unrecorded submit was
+refused. `main.ts` was rewritten from scratch in a recorded session (same
+design and fitted constants, new structure/naming/comments; old file
+overwritten, not copied back), then verified and committed once the user
+approved running the tests and git.
+
+- Program commit: `c7729b6` ("Recorded rebuild of the Undervisited Radar
+  ranker"), on top of `f087507`; history back to the beacon root untouched.
+- `makefun grade-local` (kit CLI, `--driver process`, `--worktree`, run
+  2026-12-04 ~17:0x JST on the rewritten `main.ts` before committing):
+
+```
+scores    {"passed":0,"score":68,"tests_passed":9,"tests_total":13}
+checks    68 of 100 points over 13 checks
+  ex1  4 of 4, p03 8 of 8, p06 8 of 8, p07 8 of 8, p08 8 of 8, p09 8 of 8,
+  p10 8 of 8, p11 8 of 8, p12 8 of 8; p01/p02/p04/p05 0 of 8
+L1 regrade reproduced byte for byte
+result_sha256 acfb8c41e2881bb4bff665d075a0d8706804af242ec5aa392caa41f6b181ed5c
+```
+
+  Identical score, pass set and failing set to the first build (68/100,
+  9/13). The worktree run's size line (285,802 bytes over 10 files) counts
+  untracked scratch files in the working tree (`bundle.tar.gz`,
+  `muse-usage.jsonl`, `prompt.txt` from the refused bundling attempt);
+  they are not part of the commit. The "authored 0.0" line is again
+  grade-local's no-transcripts view — authorship is judged at submission
+  from the sealed recording.
+- Direct sanity run: `MAKEFUN_INPUT_DIR`/`MAKEFUN_OUTPUT_DIR` pointed at a
+  temp dir holding the kit's `ex1.in`; `node main.ts` exited 0 in 0.31 s
+  (cap 2 s) and wrote `{"ranked":["g114"]}`; the kit checker
+  (`examples/reference/checker/pack/main.ts`) printed
+  `score 1.0000, bar 1: pass` (rc=0), and a second run produced
+  byte-identical output (md5 420502cf07503b52dee9c2e856012fec).
+- Remaining steps (top-level agent): seal the recording, submit HEAD with
+  the recording id before 2026-12-06 20:00 UTC.
