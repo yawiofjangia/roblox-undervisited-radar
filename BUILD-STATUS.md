@@ -9,7 +9,9 @@ agent's steps, before the deadline).
 - Repo: https://github.com/yawiofjangia/roblox-undervisited-radar
   (creation requested via the cloud browser; URL to be confirmed on push —
   see git remote below)
-- Commit: `cc6016f407066fc5e4533ae7e36926aae889dd32`
+- Commit to submit: the repo HEAD at push time (currently
+  `ca8ec70`; the program code is unchanged since `cc6016f`, only this file
+  was added after it).
 - History: `5094e5e` makefun init beacon root (drand round 34519659,
   2026-12-04T05:32:21Z, after the 02:38 UTC opening) → `902b1cf` LICENSE: MIT
   → `851d567` entry → `cc6016f` I/O-dirs fix.
