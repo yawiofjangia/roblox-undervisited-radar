@@ -244,8 +244,14 @@ function chooseLength(ps: number[], nElig: number, drift: number): number {
 function resolvePaths(): { input: string | null; output: string | null } {
   const argv = process.argv.slice(2);
   if (argv.length >= 2) return { input: argv[0], output: argv[1] };
-  const inDir = process.env.RADAR_INPUT_DIR ?? "/input";
-  const outDir = process.env.RADAR_OUTPUT_DIR ?? "/output";
+  // The grader mounts the case at /input/<id>.in and expects the answer at
+  // /output/<id>.out; under its process driver those mounts are named by
+  // MAKEFUN_INPUT_DIR / MAKEFUN_OUTPUT_DIR instead. (RADAR_* are local-test
+  // overrides with the same meaning.)
+  const inDir =
+    process.env.MAKEFUN_INPUT_DIR ?? process.env.RADAR_INPUT_DIR ?? "/input";
+  const outDir =
+    process.env.MAKEFUN_OUTPUT_DIR ?? process.env.RADAR_OUTPUT_DIR ?? "/output";
   try {
     const ins = readdirSync(inDir)
       .filter((f) => f.endsWith(".in"))
